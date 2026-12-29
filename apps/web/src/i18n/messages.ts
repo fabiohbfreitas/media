@@ -18,6 +18,8 @@ export interface Messages {
   };
   nav: {
     languageLabel: string;
+    upload: string;
+    catalog: string;
   };
   home: {
     eyebrow: string;
@@ -61,6 +63,16 @@ export interface Messages {
     shortcutsHint: string;
     notFoundTitle: string;
   };
+  catalog: {
+    heading: string;
+    subtitle: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    filterAll: string;
+    resultsCount: string;
+    emptyState: string;
+    watchAction: string;
+  };
 }
 
 const ptBR: Messages = {
@@ -70,6 +82,8 @@ const ptBR: Messages = {
   },
   nav: {
     languageLabel: 'Idioma',
+    upload: 'Enviar',
+    catalog: 'Catálogo',
   },
   home: {
     eyebrow: 'Vídeo sob Demanda',
@@ -115,6 +129,16 @@ const ptBR: Messages = {
     shortcutsHint: 'Atalhos: Espaço/K (play/pausa), M (mudo), F (tela cheia), ←/→ (±5s)',
     notFoundTitle: 'Vídeo não encontrado',
   },
+  catalog: {
+    heading: 'Catálogo de vídeos',
+    subtitle: 'Pesquise, filtre por status e reproduza vídeos sob demanda.',
+    searchLabel: 'Buscar vídeos',
+    searchPlaceholder: 'Buscar por título ou descrição...',
+    filterAll: 'Todos',
+    resultsCount: 'vídeos encontrados',
+    emptyState: 'Nenhum vídeo encontrado para os filtros atuais.',
+    watchAction: 'Assistir',
+  },
 };
 
 const en: Messages = {
@@ -124,6 +148,8 @@ const en: Messages = {
   },
   nav: {
     languageLabel: 'Language',
+    upload: 'Upload',
+    catalog: 'Catalog',
   },
   home: {
     eyebrow: 'Video on Demand',
@@ -168,6 +194,16 @@ const en: Messages = {
     qualityAuto: 'Auto',
     shortcutsHint: 'Shortcuts: Space/K (play/pause), M (mute), F (fullscreen), ←/→ (±5s)',
     notFoundTitle: 'Video not found',
+  },
+  catalog: {
+    heading: 'Video catalog',
+    subtitle: 'Search, filter by status, and stream videos on demand.',
+    searchLabel: 'Search videos',
+    searchPlaceholder: 'Search by title or description...',
+    filterAll: 'All',
+    resultsCount: 'videos found',
+    emptyState: 'No videos match the current filters.',
+    watchAction: 'Watch',
   },
 };
 
