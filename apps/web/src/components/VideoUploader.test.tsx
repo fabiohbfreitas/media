@@ -99,8 +99,8 @@ describe('VideoUploader', () => {
       expect(
         screen.getByText(/Upload concluído e enfileirado para transcodificação/),
       ).toBeInTheDocument();
+      expect(screen.getByText('Demo Video')).toBeInTheDocument();
+      expect(screen.getByText('Na fila')).toBeInTheDocument();
     });
-    expect(screen.getByText('Demo Video')).toBeInTheDocument();
-    expect(screen.getByText('Na fila')).toBeInTheDocument();
   });
 });
