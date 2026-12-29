@@ -9,7 +9,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'NODE_ENV=test pnpm exec next start -p 3100 -H 127.0.0.1',
+    command: 'MEDIA_TEST_MODE=true pnpm exec next start -p 3100 -H 127.0.0.1',
     url: 'http://127.0.0.1:3100/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

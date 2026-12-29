@@ -44,7 +44,7 @@ flowchart LR
 
 ### Estrutura do monorepo
 
-- **`apps/web`** — Next.js 15 (App Router + Route Handlers como BFF), React 19, TypeScript, Tailwind CSS v4, `hls.js`, `@tanstack/react-virtual`, `web-vitals`, i18n (`pt-BR` / `en`) e Sentry.
+- **`apps/web`** — Next.js 16 (App Router + Route Handlers como BFF), React 19, TypeScript, Tailwind CSS v4, `hls.js`, `@tanstack/react-virtual`, `web-vitals`, i18n (`pt-BR` / `en`) e Sentry.
 - **`apps/worker`** — Worker Node.js/TypeScript (`sqs-handler.ts`) com FFmpeg para HLS + thumbnail, adapters AWS (S3/DynamoDB/SQS) e Sentry.
 - **`packages/shared`** — Schemas Zod e contratos compartilhados (`VideoRecord`, `CreateVideoUploadSchema`, `TranscodeJobMessageSchema`, `ProblemDetails`).
 - **`sst.config.ts`** — Infraestrutura como código completa na AWS.
