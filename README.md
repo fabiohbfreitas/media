@@ -1,10 +1,10 @@
 # Media
 
-Plataforma de vídeo sob demanda na AWS com upload multipart direto para S3, transcodificação assíncrona para HLS (FFmpeg + SQS), acompanhamento de status em tempo real via SSE e streaming adaptativo via CloudFront.
+Serviço de upload de vídeo e transcodificação assíncrona para HLS na AWS — upload multipart direto para S3 via _presigned URLs_, fila SQS (+ DLQ) acionando um worker FFmpeg, acompanhamento de status em tempo real via SSE e reprodução HLS entregue pelo CloudFront.
 
 ---
 
-## O que a plataforma resolve
+## O que o serviço faz
 
 - **Envios resilientes de arquivos grandes:** o upload é dividido em partes de `5 MiB` enviadas diretamente do navegador para o S3 via _presigned URLs_, com barra de progresso byte-a-byte, pausa/retomada, cancelamento e persistência do envio mesmo ao navegar entre páginas.
 - **Processamento assíncrono sem travar a interface:** ao concluir o upload, o BFF publica um evento na fila SQS e o worker FFmpeg gera a playlist HLS (`.m3u8` + segmentos `.ts`) e a thumbnail (`.jpg`) no bucket de mídia, com retry automático e _Dead Letter Queue_ (DLQ) para falhas.
