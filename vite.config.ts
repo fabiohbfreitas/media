@@ -18,6 +18,7 @@ export default defineConfig({
       '**/.sst/**',
       '**/.open-next/**',
       '**/dist/**',
+      '**/next-env.d.ts',
       'pnpm-lock.yaml',
     ],
   },
