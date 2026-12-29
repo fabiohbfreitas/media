@@ -31,7 +31,7 @@ Consulte [`.env.example`](./.env.example). Em produção na AWS, os recursos (`U
 ## Status do desenvolvimento
 
 - [x] **Etapa 0:** Bootstrap do monorepo (`pnpm` + Vite+), Next.js App Router com i18n (`pt-BR` / `en`), Worker, `packages/shared`, Sentry, `sst.config.ts` e CI no GitHub Actions.
-- [ ] **Etapa 1:** Upload multipart (S3 Presigned URLs) e metadados no DynamoDB.
+- [x] **Etapa 1:** Upload multipart (S3 Presigned URLs + fallback local sem AWS), metadados no DynamoDB (+ adapter em memória), erros RFC 9457 (Problem Details) e UI com progresso, pausa/retomada e cancelamento.
 - [ ] **Etapa 2:** Fila SQS e worker FFmpeg (HLS + thumbnail).
 - [ ] **Etapa 3:** Status em tempo real (SSE) e player HLS.
 - [ ] **Etapa 4:** Catálogo, busca, virtualização e Web Vitals.

@@ -23,6 +23,33 @@ export interface Messages {
     eyebrow: string;
     title: string;
     subtitle: string;
+    recentUploads: string;
+    emptyUploads: string;
+  };
+  upload: {
+    heading: string;
+    titleLabel: string;
+    titlePlaceholder: string;
+    descriptionLabel: string;
+    descriptionPlaceholder: string;
+    fileLabel: string;
+    fileHint: string;
+    startButton: string;
+    pauseButton: string;
+    resumeButton: string;
+    cancelButton: string;
+    uploadingStatus: string;
+    pausedStatus: string;
+    completedStatus: string;
+    abortedStatus: string;
+    errorPrefix: string;
+  };
+  status: {
+    UPLOADING: string;
+    QUEUED: string;
+    PROCESSING: string;
+    READY: string;
+    FAILED: string;
   };
 }
 
@@ -39,6 +66,33 @@ const ptBR: Messages = {
     title: 'Media',
     subtitle:
       'Upload multipart direto para S3, transcodificação assíncrona para HLS, status em tempo real e streaming adaptativo.',
+    recentUploads: 'Envios recentes',
+    emptyUploads: 'Nenhum vídeo enviado ainda.',
+  },
+  upload: {
+    heading: 'Enviar vídeo',
+    titleLabel: 'Título',
+    titlePlaceholder: 'Ex.: Demonstração da arquitetura HLS',
+    descriptionLabel: 'Descrição (opcional)',
+    descriptionPlaceholder: 'Contexto breve sobre o vídeo',
+    fileLabel: 'Arquivo de vídeo',
+    fileHint: 'MP4, WebM, MOV ou MKV até 2 GiB (envio multipart de 5 MiB)',
+    startButton: 'Iniciar envio',
+    pauseButton: 'Pausar',
+    resumeButton: 'Retomar',
+    cancelButton: 'Cancelar',
+    uploadingStatus: 'Enviando partes',
+    pausedStatus: 'Envio pausado',
+    completedStatus: 'Upload concluído e enfileirado para transcodificação',
+    abortedStatus: 'Envio cancelado',
+    errorPrefix: 'Erro no envio',
+  },
+  status: {
+    UPLOADING: 'Enviando',
+    QUEUED: 'Na fila',
+    PROCESSING: 'Processando',
+    READY: 'Pronto',
+    FAILED: 'Falhou',
   },
 };
 
@@ -55,6 +109,33 @@ const en: Messages = {
     title: 'Media',
     subtitle:
       'Direct multipart uploads to S3, asynchronous HLS transcoding, real-time processing status, and adaptive streaming.',
+    recentUploads: 'Recent uploads',
+    emptyUploads: 'No videos uploaded yet.',
+  },
+  upload: {
+    heading: 'Upload video',
+    titleLabel: 'Title',
+    titlePlaceholder: 'e.g. HLS pipeline walkthrough',
+    descriptionLabel: 'Description (optional)',
+    descriptionPlaceholder: 'Short summary of the video',
+    fileLabel: 'Video file',
+    fileHint: 'MP4, WebM, MOV, or MKV up to 2 GiB (5 MiB multipart chunks)',
+    startButton: 'Start upload',
+    pauseButton: 'Pause',
+    resumeButton: 'Resume',
+    cancelButton: 'Cancel',
+    uploadingStatus: 'Uploading parts',
+    pausedStatus: 'Upload paused',
+    completedStatus: 'Upload complete and queued for transcoding',
+    abortedStatus: 'Upload canceled',
+    errorPrefix: 'Upload error',
+  },
+  status: {
+    UPLOADING: 'Uploading',
+    QUEUED: 'Queued',
+    PROCESSING: 'Processing',
+    READY: 'Ready',
+    FAILED: 'Failed',
   },
 };
 
