@@ -4,6 +4,7 @@ node_modules/
 .open-next/
 **/sst-env.d.ts
 sst-env.d.ts
+AGENTS.md
 dist/
 out/
 coverage/
