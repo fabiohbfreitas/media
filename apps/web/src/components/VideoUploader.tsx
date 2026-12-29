@@ -1,20 +1,10 @@
 'use client';
 
-import type { CompletedPart, VideoRecord } from '@media/shared';
+import type { VideoRecord } from '@media/shared';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useUpload } from '@/components/UploadProvider';
 import type { Messages } from '@/i18n/messages';
-
-type UploadPhase = 'idle' | 'uploading' | 'paused' | 'completed' | 'aborted' | 'error';
-
-interface ActiveSession {
-  videoId: string;
-  file: File;
-  chunkSizeBytes: number;
-  totalParts: number;
-  nextPartIndex: number;
-  completedParts: CompletedPart[];
-}
 
 interface VideoUploaderProps {
   messages: Messages;
@@ -22,190 +12,62 @@ interface VideoUploaderProps {
 }
 
 export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
+  const {
+    phase,
+    progress,
+    activeTitle,
+    activeVideoId,
+    errorMessage,
+    startUpload,
+    pauseUpload,
+    resumeUpload,
+    cancelUpload,
+  } = useUpload();
+
   const [videos, setVideos] = useState<VideoRecord[]>(initialVideos);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [phase, setPhase] = useState<UploadPhase>('idle');
-  const [progress, setProgress] = useState(0);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const sessionRef = useRef<ActiveSession | null>(null);
-  const pausedRef = useRef(false);
-  const abortControllerRef = useRef<AbortController | null>(null);
-
-  async function refreshVideos() {
+  const refreshVideos = useCallback(async () => {
     const res = await fetch('/api/videos');
     if (res.ok) {
-      const data = (await res.json()) as { items: VideoRecord[] };
-      setVideos(data.items);
+      const data = (await res.json()) as { items?: VideoRecord[] };
+      setVideos(data.items ?? []);
     }
-  }
+  }, []);
 
-  async function runUploadLoop() {
-    const session = sessionRef.current;
-    if (!session) return;
-
-    pausedRef.current = false;
-    setPhase('uploading');
-    setErrorMessage(null);
-
-    try {
-      while (session.nextPartIndex < session.totalParts) {
-        if (pausedRef.current) {
-          setPhase('paused');
-          return;
-        }
-
-        const partNumber = session.nextPartIndex + 1;
-        const start = session.nextPartIndex * session.chunkSizeBytes;
-        const end = Math.min(start + session.chunkSizeBytes, session.file.size);
-        const chunk = session.file.slice(start, end);
-
-        const controller = new AbortController();
-        abortControllerRef.current = controller;
-
-        const presignRes = await fetch(`/api/videos/${session.videoId}/parts`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ partNumbers: [partNumber] }),
-          signal: controller.signal,
-        });
-
-        if (!presignRes.ok) {
-          const problem = (await presignRes.json().catch(() => ({}))) as { detail?: string };
-          throw new Error(problem.detail ?? 'Failed to presign upload part');
-        }
-
-        const { parts } = (await presignRes.json()) as {
-          parts: Array<{ partNumber: number; url: string }>;
-        };
-        const partUrl = parts[0]?.url;
-        if (!partUrl) {
-          throw new Error('Missing presigned URL');
-        }
-
-        const putRes = await fetch(partUrl, {
-          method: 'PUT',
-          body: chunk,
-          signal: controller.signal,
-        });
-
-        if (!putRes.ok) {
-          throw new Error(`Part ${partNumber} upload failed (${putRes.status})`);
-        }
-
-        const etag = putRes.headers.get('ETag') ?? `"part-${partNumber}"`;
-        session.completedParts.push({ partNumber, etag });
-        session.nextPartIndex += 1;
-
-        setProgress(Math.round((session.nextPartIndex / session.totalParts) * 100));
-      }
-
-      const completeRes = await fetch(`/api/videos/${session.videoId}/complete`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ parts: session.completedParts }),
-      });
-
-      if (!completeRes.ok) {
-        const problem = (await completeRes.json().catch(() => ({}))) as { detail?: string };
-        throw new Error(problem.detail ?? 'Failed to complete multipart upload');
-      }
-
-      sessionRef.current = null;
-      setPhase('completed');
+  useEffect(() => {
+    if (phase === 'completed' || phase === 'aborted' || activeVideoId) {
+      void refreshVideos();
+    }
+    if (phase === 'completed') {
       setTitle('');
       setDescription('');
       setSelectedFile(null);
-      await refreshVideos();
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        if (pausedRef.current) {
-          setPhase('paused');
-          return;
-        }
-        return;
-      }
-      setPhase('error');
-      setErrorMessage(error instanceof Error ? error.message : 'Unexpected upload error');
-    } finally {
-      abortControllerRef.current = null;
     }
-  }
+  }, [phase, activeVideoId, refreshVideos]);
+
+  const hasPendingVideos = videos.some(
+    (v) => v.status === 'UPLOADING' || v.status === 'QUEUED' || v.status === 'PROCESSING',
+  );
+
+  useEffect(() => {
+    if (!hasPendingVideos) return;
+    const timer = setInterval(() => {
+      void refreshVideos();
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [hasPendingVideos, refreshVideos]);
 
   async function handleStart(event: React.FormEvent) {
     event.preventDefault();
     if (!selectedFile || !title.trim()) return;
-
-    setErrorMessage(null);
-    setProgress(0);
-    setPhase('uploading');
-
-    try {
-      const createRes = await fetch('/api/videos', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          title: title.trim(),
-          description: description.trim(),
-          filename: selectedFile.name,
-          contentType: selectedFile.type || 'video/mp4',
-          sizeBytes: selectedFile.size,
-        }),
-      });
-
-      if (!createRes.ok) {
-        const problem = (await createRes.json().catch(() => ({}))) as { detail?: string };
-        throw new Error(problem.detail ?? 'Could not start upload');
-      }
-
-      const created = (await createRes.json()) as {
-        video: VideoRecord;
-        chunkSizeBytes: number;
-      };
-
-      const totalParts = Math.max(1, Math.ceil(selectedFile.size / created.chunkSizeBytes));
-      sessionRef.current = {
-        videoId: created.video.id,
-        file: selectedFile,
-        chunkSizeBytes: created.chunkSizeBytes,
-        totalParts,
-        nextPartIndex: 0,
-        completedParts: [],
-      };
-
-      await refreshVideos();
-      await runUploadLoop();
-    } catch (error) {
-      setPhase('error');
-      setErrorMessage(error instanceof Error ? error.message : 'Unexpected upload error');
-    }
-  }
-
-  function handlePause() {
-    pausedRef.current = true;
-    abortControllerRef.current?.abort();
-    setPhase('paused');
-  }
-
-  function handleResume() {
-    void runUploadLoop();
-  }
-
-  async function handleCancel() {
-    const session = sessionRef.current;
-    pausedRef.current = false;
-    abortControllerRef.current?.abort();
-    sessionRef.current = null;
-
-    if (session) {
-      await fetch(`/api/videos/${session.videoId}/abort`, { method: 'POST' });
-      await refreshVideos();
-    }
-
-    setProgress(0);
-    setPhase('aborted');
+    await startUpload({
+      title: title.trim(),
+      description: description.trim(),
+      file: selectedFile,
+    });
   }
 
   const isBusy = phase === 'uploading' || phase === 'paused';
@@ -265,12 +127,13 @@ export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
           {(phase === 'uploading' || phase === 'paused' || phase === 'completed') && (
             <div className="space-y-1.5" aria-live="polite">
               <div className="flex items-center justify-between text-xs text-zinc-300">
-                <span>
+                <span className="truncate">
+                  {activeTitle ? `${activeTitle} — ` : ''}
                   {phase === 'uploading' && messages.upload.uploadingStatus}
                   {phase === 'paused' && messages.upload.pausedStatus}
                   {phase === 'completed' && messages.upload.completedStatus}
                 </span>
-                <span>{progress}%</span>
+                <span className="shrink-0 font-mono">{progress}%</span>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800">
                 <div
@@ -278,7 +141,7 @@ export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
                   aria-valuenow={progress}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  className="h-full bg-zinc-100 transition-all"
+                  className="h-full bg-zinc-100 transition-all duration-150"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -311,7 +174,7 @@ export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
             {phase === 'uploading' && (
               <button
                 type="button"
-                onClick={handlePause}
+                onClick={pauseUpload}
                 className="rounded-lg border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-800"
               >
                 {messages.upload.pauseButton}
@@ -321,7 +184,7 @@ export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
             {phase === 'paused' && (
               <button
                 type="button"
-                onClick={handleResume}
+                onClick={resumeUpload}
                 className="rounded-lg bg-zinc-100 px-4 py-2 text-xs font-medium text-zinc-950 hover:bg-white"
               >
                 {messages.upload.resumeButton}
@@ -331,7 +194,7 @@ export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
             {isBusy && (
               <button
                 type="button"
-                onClick={() => void handleCancel()}
+                onClick={() => void cancelUpload()}
                 className="rounded-lg border border-red-900/60 px-4 py-2 text-xs font-medium text-red-300 hover:bg-red-950/60"
               >
                 {messages.upload.cancelButton}
