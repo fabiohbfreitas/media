@@ -1,9 +1,22 @@
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
+
+function resolveFfmpegBin(): string {
+  if (process.env.FFMPEG_BIN) return process.env.FFMPEG_BIN;
+  for (const candidate of [
+    '/opt/homebrew/bin/ffmpeg',
+    '/usr/local/bin/ffmpeg',
+    '/usr/bin/ffmpeg',
+  ]) {
+    if (existsSync(candidate)) return candidate;
+  }
+  return 'ffmpeg';
+}
 
 export interface TranscodeOutput {
   manifestPath: string;
@@ -17,7 +30,7 @@ export interface MediaTranscoder {
 }
 
 export class FfmpegTranscoder implements MediaTranscoder {
-  constructor(private readonly ffmpegBin: string = process.env.FFMPEG_BIN ?? 'ffmpeg') {}
+  constructor(private readonly ffmpegBin: string = resolveFfmpegBin()) {}
 
   async transcodeToHls(inputPath: string, outputDir: string): Promise<TranscodeOutput> {
     const manifestPath = path.join(outputDir, 'index.m3u8');

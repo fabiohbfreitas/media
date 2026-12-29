@@ -18,7 +18,7 @@ pnpm install
 npx sst dev
 ```
 
-O `sst dev` provisiona seu stage isolado na AWS, injeta automaticamente as variáveis dos recursos no Next.js e executa o worker de transcodificação em modo *Live Lambda* reagindo às mensagens reais do SQS.
+O `sst dev` provisiona seu stage isolado na AWS, injeta automaticamente as variáveis dos recursos no Next.js e executa o worker de transcodificação em modo _Live Lambda_ reagindo às mensagens reais do SQS.
 
 ## Validação automatizada (sem Docker e sem AWS)
 

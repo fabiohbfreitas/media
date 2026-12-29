@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { UploadProvider } from '@/components/UploadProvider';
 import { getMessages } from '@/i18n/messages';
 import { getRequestLocale } from '@/i18n/server';
 import './globals.css';
@@ -18,7 +19,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={locale}>
-      <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased">{children}</body>
+      <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased">
+        <UploadProvider>{children}</UploadProvider>
+      </body>
     </html>
   );
 }
