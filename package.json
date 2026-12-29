@@ -1,0 +1,16 @@
+{
+  "name": "media",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @media/web dev",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
+    "verify": "vp check && vp run typecheck && vp run test && vp run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vite-plus": "latest"
+  },
+  "packageManager": "pnpm@10.30.3"
+}
