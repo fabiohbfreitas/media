@@ -1,3 +1,4 @@
+import { InMemoryTranscodeQueue, SqsTranscodeQueue, type TranscodeQueue } from './transcode-queue';
 import { LocalUploadStorage, S3UploadStorage, type UploadStorage } from './upload-storage';
 import {
   DynamoVideoRepository,
@@ -7,6 +8,7 @@ import {
 
 let repositoryInstance: VideoRepository | null = null;
 let storageInstance: UploadStorage | null = null;
+let queueInstance: TranscodeQueue | null = null;
 
 export function getVideoRepository(): VideoRepository {
   if (!repositoryInstance) {
@@ -26,7 +28,16 @@ export function getUploadStorage(): UploadStorage {
   return storageInstance;
 }
 
+export function getTranscodeQueue(): TranscodeQueue {
+  if (!queueInstance) {
+    const queueUrl = process.env.MEDIA_QUEUE_URL;
+    queueInstance = queueUrl ? new SqsTranscodeQueue(queueUrl) : new InMemoryTranscodeQueue();
+  }
+  return queueInstance;
+}
+
 export function resetServerContainer(): void {
   repositoryInstance = null;
   storageInstance = null;
+  queueInstance = null;
 }

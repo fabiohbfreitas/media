@@ -3,6 +3,7 @@ import {
   CompleteVideoUploadSchema,
   CreateVideoUploadSchema,
   MAX_VIDEO_SIZE_BYTES,
+  TranscodeJobMessageSchema,
   VideoRecordSchema,
   VideoStatusSchema,
 } from './index';
@@ -61,5 +62,15 @@ describe('@media/shared schemas', () => {
       parts: [{ partNumber: 1, etag: '"abc123"' }],
     });
     expect(parsed.parts).toHaveLength(1);
+  });
+
+  it('validates a transcode job message', () => {
+    const job = TranscodeJobMessageSchema.parse({
+      videoId: 'vid_123',
+      sourceKey: 'uploads/vid_123/demo.mp4',
+      contentType: 'video/mp4',
+      enqueuedAt: '2026-12-29T12:00:00.000Z',
+    });
+    expect(job.videoId).toBe('vid_123');
   });
 });

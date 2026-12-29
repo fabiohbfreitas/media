@@ -9,6 +9,10 @@
     "test": "vp test run"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.806.0",
+    "@aws-sdk/client-s3": "^3.806.0",
+    "@aws-sdk/client-sqs": "^3.806.0",
+    "@aws-sdk/lib-dynamodb": "^3.806.0",
     "@media/shared": "workspace:*",
     "@sentry/node": "^9.16.0"
   },

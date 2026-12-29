@@ -62,6 +62,15 @@ export const CompleteVideoUploadSchema = z.object({
 
 export type CompleteVideoUploadInput = z.infer<typeof CompleteVideoUploadSchema>;
 
+export const TranscodeJobMessageSchema = z.object({
+  videoId: z.string().min(1),
+  sourceKey: z.string().min(1),
+  contentType: z.string().min(1),
+  enqueuedAt: z.string().datetime(),
+});
+
+export type TranscodeJobMessage = z.infer<typeof TranscodeJobMessageSchema>;
+
 export const ProblemDetailsSchema = z.object({
   type: z.string().url().default('about:blank'),
   title: z.string(),
