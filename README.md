@@ -93,9 +93,6 @@ npx sst remove --stage <seu-stage>
 ```bash
 # Lint (Oxlint), formatação (Oxfmt), typecheck, testes unitários/integração/RTL e build
 pnpm verify
-
-# Testes E2E (Playwright) contra o servidor Next.js em modo de teste
-pnpm --filter @media/web test:e2e
 ```
 
 ---

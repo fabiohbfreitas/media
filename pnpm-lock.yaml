@@ -63,9 +63,6 @@ importers:
         specifier: ^6.2.3
         version: 6.2.3
     devDependencies:
-      '@playwright/test':
-        specifier: ^1.52.0
-        version: 1.66.1
       '@tailwindcss/postcss':
         specifier: ^4.1.5
         version: 4.3.5
@@ -3514,6 +3511,7 @@ snapshots:
   '@playwright/test@1.66.1':
     dependencies:
       playwright: 1.66.1
+    optional: true
 
   '@polka/url@1.0.0-next.29': {}
 
@@ -4702,11 +4700,13 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.66.1: {}
+  playwright-core@1.66.1:
+    optional: true
 
   playwright@1.66.1:
     dependencies:
       playwright-core: 1.66.1
+    optional: true
 
   pngjs@7.0.0: {}
 
