@@ -9,6 +9,7 @@ vi.mock('@/i18n/server', () => ({
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: vi.fn() }),
+  usePathname: () => '/',
 }));
 
 describe('HomePage', () => {
