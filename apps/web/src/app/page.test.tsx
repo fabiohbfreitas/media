@@ -1,10 +1,21 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import HomePage from './page';
 
+vi.mock('@/i18n/server', () => ({
+  getRequestLocale: vi.fn(async () => 'pt-BR'),
+}));
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
+
 describe('HomePage', () => {
-  it('renders the application heading', () => {
-    render(<HomePage />);
+  it('renders localized heading and language switcher', async () => {
+    render(await HomePage());
     expect(screen.getByRole('heading', { name: 'Media' })).toBeInTheDocument();
+    expect(screen.getByText('Vídeo sob Demanda')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PT' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'false');
   });
 });

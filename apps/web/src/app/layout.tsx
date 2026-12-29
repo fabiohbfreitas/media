@@ -1,14 +1,23 @@
 import type { Metadata } from 'next';
+import { getMessages } from '@/i18n/messages';
+import { getRequestLocale } from '@/i18n/server';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: 'Media — Video on Demand',
-  description: 'Upload, transcode to HLS, and stream videos on demand.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getRequestLocale();
+  const messages = getMessages(locale);
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return {
+    title: messages.meta.title,
+    description: messages.meta.description,
+  };
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getRequestLocale();
+
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased">{children}</body>
     </html>
   );
