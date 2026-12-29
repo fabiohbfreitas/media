@@ -51,6 +51,16 @@ export interface Messages {
     READY: string;
     FAILED: string;
   };
+  watch: {
+    backToHome: string;
+    liveUpdates: string;
+    processingHint: string;
+    failedHint: string;
+    qualityLabel: string;
+    qualityAuto: string;
+    shortcutsHint: string;
+    notFoundTitle: string;
+  };
 }
 
 const ptBR: Messages = {
@@ -94,6 +104,17 @@ const ptBR: Messages = {
     READY: 'Pronto',
     FAILED: 'Falhou',
   },
+  watch: {
+    backToHome: 'Voltar para envios',
+    liveUpdates: 'Atualização em tempo real (SSE)',
+    processingHint:
+      'Seu vídeo está sendo transcodificado para HLS. O player aparecerá automaticamente quando terminar.',
+    failedHint: 'Não foi possível concluir o processamento deste vídeo.',
+    qualityLabel: 'Qualidade',
+    qualityAuto: 'Automática',
+    shortcutsHint: 'Atalhos: Espaço/K (play/pausa), M (mudo), F (tela cheia), ←/→ (±5s)',
+    notFoundTitle: 'Vídeo não encontrado',
+  },
 };
 
 const en: Messages = {
@@ -136,6 +157,17 @@ const en: Messages = {
     PROCESSING: 'Processing',
     READY: 'Ready',
     FAILED: 'Failed',
+  },
+  watch: {
+    backToHome: 'Back to uploads',
+    liveUpdates: 'Live status updates (SSE)',
+    processingHint:
+      'Your video is being transcoded to HLS. The player will appear automatically once ready.',
+    failedHint: 'Processing failed for this video.',
+    qualityLabel: 'Quality',
+    qualityAuto: 'Auto',
+    shortcutsHint: 'Shortcuts: Space/K (play/pause), M (mute), F (fullscreen), ←/→ (±5s)',
+    notFoundTitle: 'Video not found',
   },
 };
 
