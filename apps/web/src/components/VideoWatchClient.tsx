@@ -2,6 +2,7 @@
 
 import type { VideoRecord } from '@media/shared';
 import { useEffect, useState } from 'react';
+import { StatusBadge } from '@/components/StatusBadge';
 import type { Messages } from '@/i18n/messages';
 import { getPlaybackUrls } from '@/lib/media-urls';
 import { HlsPlayer } from './HlsPlayer';
@@ -55,12 +56,9 @@ export function VideoWatchClient({ initialVideo, messages }: VideoWatchClientPro
           <h1 className="text-2xl font-semibold tracking-tight text-white">{video.title}</h1>
           {video.description && <p className="mt-1 text-sm text-zinc-400">{video.description}</p>}
         </div>
-        <span
-          className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-medium text-zinc-200"
-          aria-live="polite"
-        >
-          {messages.status[video.status]}
-        </span>
+        <div aria-live="polite">
+          <StatusBadge status={video.status} label={messages.status[video.status]} />
+        </div>
       </div>
 
       {video.status === 'READY' && hlsUrl ? (
