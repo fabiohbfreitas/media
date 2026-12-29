@@ -12,6 +12,8 @@ test.describe('Media E2E', () => {
 
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Media' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'PT' }).click();
     await expect(page.getByRole('heading', { name: 'Enviar vídeo' })).toBeVisible();
 
     await page.getByRole('button', { name: 'EN' }).click();
