@@ -4,6 +4,7 @@ import type { VideoRecord, VideoStatus } from '@media/shared';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
+import { StatusBadge } from '@/components/StatusBadge';
 import type { Messages } from '@/i18n/messages';
 import { getPlaybackUrls } from '@/lib/media-urls';
 
@@ -158,9 +159,7 @@ export function VideoCatalog({ initialVideos, messages }: VideoCatalogProps) {
                       </p>
                     </div>
 
-                    <span className="shrink-0 rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 text-xs text-zinc-300">
-                      {messages.status[video.status]}
-                    </span>
+                    <StatusBadge status={video.status} label={messages.status[video.status]} />
                   </Link>
                 </div>
               );

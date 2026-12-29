@@ -2,7 +2,13 @@ import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
   lint: {
-    ignorePatterns: ['**/.next/**', '**/.sst/**', '**/.open-next/**', '**/dist/**'],
+    ignorePatterns: [
+      '**/.next/**',
+      '**/.sst/**',
+      '**/.open-next/**',
+      '**/dist/**',
+      '**/next-env.d.ts',
+    ],
   },
   fmt: {
     singleQuote: true,
@@ -12,6 +18,7 @@ export default defineConfig({
       '**/.sst/**',
       '**/.open-next/**',
       '**/dist/**',
+      '**/next-env.d.ts',
       'pnpm-lock.yaml',
     ],
   },

@@ -11,7 +11,11 @@ let storageInstance: UploadStorage | null = null;
 let queueInstance: TranscodeQueue | null = null;
 
 function isTestEnv(): boolean {
-  return process.env.NODE_ENV === 'test' || process.env.VITEST === 'true';
+  return (
+    process.env.NODE_ENV === 'test' ||
+    process.env.VITEST === 'true' ||
+    process.env.MEDIA_TEST_MODE === 'true'
+  );
 }
 
 export function getVideoRepository(): VideoRepository {

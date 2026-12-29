@@ -3,6 +3,7 @@
 import type { VideoRecord } from '@media/shared';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { StatusBadge } from '@/components/StatusBadge';
 import { useUpload } from '@/components/UploadProvider';
 import type { Messages } from '@/i18n/messages';
 
@@ -223,9 +224,7 @@ export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
                     {(video.sizeBytes / (1024 * 1024)).toFixed(1)} MB
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full border border-zinc-700 bg-zinc-950 px-2.5 py-0.5 text-xs text-zinc-300">
-                  {messages.status[video.status]}
-                </span>
+                <StatusBadge status={video.status} label={messages.status[video.status]} />
               </li>
             ))}
           </ul>
