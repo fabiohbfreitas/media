@@ -1,6 +1,7 @@
 'use client';
 
 import type { CompletedPart, VideoRecord } from '@media/shared';
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { Messages } from '@/i18n/messages';
 
@@ -349,7 +350,12 @@ export function VideoUploader({ messages, initialVideos }: VideoUploaderProps) {
             {videos.map((video) => (
               <li key={video.id} className="flex items-center justify-between gap-4 py-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-zinc-100">{video.title}</p>
+                  <Link
+                    href={`/videos/${video.id}`}
+                    className="block truncate text-sm font-medium text-zinc-100 hover:underline"
+                  >
+                    {video.title}
+                  </Link>
                   <p className="text-xs text-zinc-500">
                     {(video.sizeBytes / (1024 * 1024)).toFixed(1)} MB
                   </p>

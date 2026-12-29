@@ -33,6 +33,6 @@ Consulte [`.env.example`](./.env.example). Em produção na AWS, os recursos (`U
 - [x] **Etapa 0:** Bootstrap do monorepo (`pnpm` + Vite+), Next.js App Router com i18n (`pt-BR` / `en`), Worker, `packages/shared`, Sentry, `sst.config.ts` e CI no GitHub Actions.
 - [x] **Etapa 1:** Upload multipart (S3 Presigned URLs + fallback local sem AWS), metadados no DynamoDB (+ adapter em memória), erros RFC 9457 (Problem Details) e UI com progresso, pausa/retomada e cancelamento.
 - [x] **Etapa 2:** Fila SQS (+ fallback em memória) publicada ao finalizar o upload e worker FFmpeg gerando playlist HLS (`.m3u8` + `.ts`) e thumbnail com estados `PROCESSING` → `READY` / `FAILED` e suporte a DLQ.
-- [ ] **Etapa 3:** Status em tempo real (SSE) e player HLS.
+- [x] **Etapa 3:** Stream SSE (`/api/videos/[id]/events`) para status em tempo real e player HLS acessível (`hls.js` com qualidade adaptativa, atalhos de teclado e fallback Safari) em `/videos/[id]`.
 - [ ] **Etapa 4:** Catálogo, busca, virtualização e Web Vitals.
 - [ ] **Etapa 5:** Testes E2E (Playwright) e deploy na AWS com SST.
