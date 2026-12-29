@@ -1,6 +1,6 @@
 import { CompleteVideoUploadSchema } from '@media/shared';
 import { NextResponse } from 'next/server';
-import { getUploadStorage, getVideoRepository } from '@/server/container';
+import { getTranscodeQueue, getUploadStorage, getVideoRepository } from '@/server/container';
 import { problemResponse } from '@/server/problem';
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -55,5 +55,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   );
 
   const updated = await repo.updateStatus(id, 'QUEUED');
+
+  await getTranscodeQueue().enqueue({
+    videoId: id,
+    sourceKey: video.sourceKey,
+    contentType: video.contentType,
+    enqueuedAt: new Date().toISOString(),
+  });
+
   return NextResponse.json({ video: updated });
 }
